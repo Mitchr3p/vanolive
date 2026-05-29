@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | VANOLIVE Premium Real Estate & Construction</title>
+
+    <link rel="stylesheet" href="modern-design-system.css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        .subpage-hero {
+            background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy-mid) 100%);
+            padding: 180px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .subpage-hero::after {
+            content: '';
+            position: absolute;
+            top: -20%;
+            right: -10%;
+            width: 60%;
+            height: 120%;
+            background: radial-gradient(circle, rgba(197, 168, 128, 0.08) 0%, transparent 60%);
+            pointer-events: none;
+        }
+        .subpage-hero-content {
+            position: relative;
+            z-index: 2;
+        }
+        .subpage-title {
+            font-size: 52px;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 16px;
+        }
+        .subpage-subtitle {
+            font-size: 17px;
+            color: rgba(255, 255, 255, 0.75);
+            max-width: 640px;
+            margin: 0 auto;
+            line-height: 1.7;
+        }
+        @media (max-width: 768px) {
+            .subpage-hero { padding: 160px 0 60px; }
+            .subpage-title { font-size: 36px; }
+            .subpage-subtitle { font-size: 15px; }
+        }
+
+        .contact-layout {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 40px;
+        }
+        @media (max-width: 992px) {
+            .contact-layout { grid-template-columns: 1fr; }
+        }
+
+        .contact-form-wrapper {
+            padding: 50px 45px;
+        }
+        .contact-form-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--navy-deep);
+            margin-bottom: 8px;
+        }
+        .contact-form-subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 32px;
+        }
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+        @media (max-width: 600px) {
+            .form-row { grid-template-columns: 1fr; }
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-label {
+            display: block;
+            font-size: 12.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--navy-deep);
+            margin-bottom: 8px;
+        }
+        .form-label span {
+            color: var(--crimson);
+        }
+        .form-input,
+        .form-select,
+        .form-textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 1.5px solid rgba(0, 0, 0, 0.08);
+            border-radius: var(--radius-sm);
+            font-family: var(--font-sans);
+            font-size: 14px;
+            color: var(--text-main);
+            background: var(--white);
+            transition: var(--transition-fast);
+            outline: none;
+        }
+        .form-input:focus,
+        .form-select:focus,
+        .form-textarea:focus {
+            border-color: var(--crimson);
+            box-shadow: 0 0 0 3px rgba(15, 92, 75, 0.1);
+        }
+        .form-textarea {
+            min-height: 140px;
+            resize: vertical;
+        }
+        .form-select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%236B7280' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 16px center;
+            padding-right: 40px;
+        }
+
+        .contact-info-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .contact-info-card {
+            padding: 30px;
+        }
+        .contact-info-card:hover {
+            transform: translateY(-4px);
+        }
+        .contact-info-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(197, 168, 128, 0.1);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: var(--gold);
+            margin-bottom: 18px;
+        }
+        .contact-info-card h3 {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--navy-deep);
+            margin-bottom: 10px;
+        }
+        .contact-info-card p {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+        .contact-info-card a {
+            font-size: 13.5px;
+            color: var(--crimson);
+            font-weight: 600;
+        }
+        .contact-info-card a:hover {
+            color: var(--crimson-hover);
+        }
+
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 22px;
+            cursor: pointer;
+            padding: 4px;
+        }
+        @media (max-width: 992px) {
+            .mobile-toggle { display: block; }
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100vh;
+                background: rgba(8, 44, 34, 0.98);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                padding: 100px 30px 30px;
+                gap: 20px;
+                transition: var(--transition-normal);
+                z-index: 999;
+                align-items: flex-start;
+            }
+            .nav-menu.active { right: 0; }
+            .nav-cta { margin-top: 10px; }
+        }
+
+        .version-dropdown.show { display: block !important; }
+        .version-dropdown a:hover { background: rgba(255,255,255,0.1); color: var(--gold); }
+    </style>
+</head>
+<body>
+
+    <header class="top-header">
+        <div class="container top-header-content">
+            <div>
+                <span><i class="fa-solid fa-location-dot"></i> Ikota first gate, Lekki-Epe expressway, Lagos State</span>
+                <span style="margin-left: 20px;"><i class="fa-solid fa-phone"></i> 07078672120, 08057983846</span>
+            </div>
+            <div class="top-header-links">
+                <a href="#">Privacy Policy</a>
+                <a href="#">100% Legal Transparency</a>
+            </div>
+        </div>
+    </header>
+
+    <header class="header-nav" id="headerNav">
+        <div class="container">
+            <nav class="navbar" id="mainNavbar">
+                <a href="index2.html" class="navbar-brand">
+                    <img src="logo.png" alt="VANOLIVE Logo" style="height: 32px; width: auto;">
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="index2.html" class="nav-link">Home</a></li>
+                    <li><a href="about2.html" class="nav-link">About Us</a></li>
+                    <li><a href="services2.html" class="nav-link">Services</a></li>
+                    <li><a href="properties2.html" class="nav-link">Properties</a></li>
+                    <li><a href="projects2.html" class="nav-link">Projects</a></li>
+                    <li><a href="contact2.html" class="nav-link active">Contact</a></li>
+                    <li style="position: relative;" class="nav-version-item">
+                        <a href="#" class="nav-link version-trigger" onclick="event.preventDefault(); this.nextElementSibling.classList.toggle('show');">v.2 <i class="fa-solid fa-chevron-down" style="font-size: 10px; margin-left: 4px;"></i></a>
+                        <div class="version-dropdown" style="display: none; position: absolute; top: 100%; left: 0; background: var(--navy-deep); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; min-width: 160px; padding: 8px 0; z-index: 1000;">
+                            <a href="contact.html" style="display: block; padding: 10px 20px; color: rgba(255,255,255,0.8); font-size: 13px; font-weight: 600; transition: 0.2s;">Original v.1</a>
+                        </div>
+                    </li>
+                </ul>
+                <div style="display: flex; align-items: center; gap: 16px;">
+                    <button class="navbar-search" aria-label="Search"><i class="fa-solid fa-search"></i></button>
+                    <a href="contact2.html" class="btn btn-mini-pill">Get in Touch</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <section class="subpage-hero">
+        <div class="container">
+            <div class="subpage-hero-content">
+                <h1 class="subpage-title">Contact Us</h1>
+                <p class="subpage-subtitle">Reach out to our expert real estate consultants for land acquisition inquiries, construction consultations, or property viewings.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="card-section-sec">
+        <div class="container">
+            <div class="contact-layout">
+
+                <div class="card-premium contact-form-wrapper">
+                    <h2 class="contact-form-title">Send Us a Message</h2>
+                    <p class="contact-form-subtitle">Fill out the form below and our team will get back to you within 24 hours.</p>
+
+                    <form action="#" onsubmit="alert('Thank you for reaching out! A VANOLIVE representative will contact you shortly.'); return false;">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="name">Full Name <span>*</span></label>
+                                <input type="text" id="name" class="form-input" placeholder="Adewale Oni" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="email">Email Address <span>*</span></label>
+                                <input type="email" id="email" class="form-input" placeholder="architect@domain.com" required>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="phone">Phone Number</label>
+                                <input type="tel" id="phone" class="form-input" placeholder="08146701843">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="subject">Subject <span>*</span></label>
+                                <select id="subject" class="form-select" required>
+                                    <option value="" disabled selected>Select an option</option>
+                                    <option value="acquisition">Land & Property Acquisition</option>
+                                    <option value="construction">Building & Construction Inquiry</option>
+                                    <option value="development">Property Development</option>
+                                    <option value="facility">Facility Management</option>
+                                    <option value="viewing">Schedule a Property Viewing</option>
+                                    <option value="partnership">Partnership & Investment</option>
+                                    <option value="other">General Inquiry</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="message">Message <span>*</span></label>
+                            <textarea id="message" class="form-textarea" placeholder="Tell us about your project, requirements, or questions..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-dutum">
+                            Send Message <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+
+                <div class="contact-info-sidebar">
+
+                    <div class="card-premium contact-info-card">
+                        <div class="contact-info-icon">
+                            <i class="fa-solid fa-location-dot"></i>
+                        </div>
+                        <h3>Head Office</h3>
+                        <p>Ikota first gate,<br>Lekki-Epe expressway,<br>Lagos State, Nigeria.</p>
+                    </div>
+
+                    <div class="card-premium contact-info-card">
+                        <div class="contact-info-icon">
+                            <i class="fa-solid fa-phone"></i>
+                        </div>
+                        <h3>Phone</h3>
+                        <p>Reach us directly during business hours.</p>
+                        <a href="tel:07078672120">07078672120</a><br>
+                        <a href="tel:08057983846">08057983846</a>
+                    </div>
+
+                    <div class="card-premium contact-info-card">
+                        <div class="contact-info-icon">
+                            <i class="fa-solid fa-envelope"></i>
+                        </div>
+                        <h3>Email</h3>
+                        <p>Send us your inquiries anytime.</p>
+                        <a href="mailto:info@vanolive.com">info@vanolive.com</a>
+                    </div>
+
+                    <div class="card-premium contact-info-card">
+                        <div class="contact-info-icon">
+                            <i class="fa-solid fa-clock"></i>
+                        </div>
+                        <h3>Working Hours</h3>
+                        <p>Monday – Friday: 8:00 AM – 6:00 PM<br>Saturday: 9:00 AM – 4:00 PM<br>Sunday: Closed</p>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section style="padding: 60px 0; background: var(--bg-canvas);">
+        <div class="container">
+            <div class="card-premium" style="padding: 80px; text-align: center;">
+                <i class="fa-solid fa-map-location-dot" style="font-size: 48px; color: var(--gold); margin-bottom: 20px;"></i>
+                <p style="font-size: 16px; color: var(--text-muted);">VANOLIVE — Ikota first gate, Lekki-Epe expressway, Lagos State</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer-sec">
+        <div class="container">
+            <div class="footer-grid">
+
+                <div>
+                    <div class="footer-logo">
+                        <span class="navbar-brand-icon" style="display:inline-flex;vertical-align:middle;margin-right:8px"><span>◆</span></span>
+                        VANOLIVE
+                    </div>
+                    <p class="footer-desc">Distilling decades of industry heritage into a modern company dedicated to transforming African property ownership through legal transparency and structural integrity.</p>
+                    <div class="footer-socials">
+                        <a href="#" class="footer-social-icon"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="footer-social-icon"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="footer-social-icon"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#" class="footer-social-icon"><i class="fa-brands fa-x-twitter"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="footer-heading-col">Directory</h3>
+                    <ul class="footer-menu-links">
+                        <li><a href="index2.html">Home</a></li>
+                        <li><a href="about2.html">About Us</a></li>
+                        <li><a href="services2.html">Services</a></li>
+                        <li><a href="properties2.html">Properties</a></li>
+                        <li><a href="projects2.html">Projects</a></li>
+                        <li><a href="contact2.html">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-heading-col">Core Solutions</h3>
+                    <ul class="footer-menu-links">
+                        <li><a href="services2.html">Land Acquisition</a></li>
+                        <li><a href="services2.html">Building Construction</a></li>
+                        <li><a href="services2.html">Property Development</a></li>
+                        <li><a href="services2.html">Facility Management</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-heading-col">Head Office</h3>
+                    <div class="footer-contact-info">
+                        <span><i class="fa-solid fa-location-dot"></i> Ikota first gate, Lekki-Epe expressway, Lagos State, Nigeria.</span>
+                        <span><i class="fa-solid fa-phone"></i> 07078672120, 08057983846</span>
+                        <span><i class="fa-solid fa-envelope"></i> info@vanolive.com</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom-sec">
+                <span>&copy; 2026 VANOLIVE Development. All Rights Reserved.</span>
+                <span>Designed with Structural Integrity & Legal Transparency.</span>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/2347078672120" target="_blank" class="whatsapp-float" aria-label="Chat on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <script>
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const navMenu = document.getElementById('nav-menu');
+        const toggleIcon = mobileToggle.querySelector('i');
+
+        mobileToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            toggleIcon.className = navMenu.classList.contains('active')
+                ? 'fa-solid fa-xmark'
+                : 'fa-solid fa-bars';
+        });
+
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                toggleIcon.className = 'fa-solid fa-bars';
+            });
+        });
+
+        const mainNavbar = document.getElementById('mainNavbar');
+        const headerNav = document.getElementById('headerNav');
+        window.addEventListener('scroll', function () {
+            if (window.scrollY > 80) {
+                headerNav.style.background = 'rgba(0, 18, 34, 0.95)';
+                headerNav.style.backdropFilter = 'blur(15px)';
+                mainNavbar.style.borderColor = 'rgba(255, 255, 255, 0.08)';
+            } else {
+                headerNav.style.background = 'transparent';
+                headerNav.style.backdropFilter = 'none';
+                mainNavbar.style.borderColor = 'rgba(255, 255, 255, 0.15)';
+            }
+        });
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.nav-version-item')) {
+                document.querySelectorAll('.version-dropdown').forEach(function(d) { d.classList.remove('show'); });
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects | VANOLIVE Premium Real Estate & Construction</title>
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .version-dropdown.show { display: block !important; }
+        .version-dropdown a:hover { background: rgba(255,255,255,0.1); }
+        .project-showcase { padding: 100px 0; }
+        .project-showcase:nth-child(even) { background-color: var(--bg-warm); }
+        .project-showcase:last-of-type { padding-bottom: 120px; }
+        .project-showcase-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .project-showcase-image {
+            border-radius: var(--border-radius-sm);
+            overflow: hidden;
+            position: relative;
+            box-shadow: var(--box-shadow-hover);
+        }
+        .project-showcase-image img {
+            width: 100%;
+            height: 460px;
+            object-fit: cover;
+            display: block;
+            transition: var(--transition-smooth);
+        }
+        .project-showcase-image:hover img {
+            transform: scale(1.03);
+        }
+        .project-showcase-tag {
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            background-color: rgba(197, 168, 128, 0.15);
+            color: var(--accent);
+            border: 1px solid rgba(197, 168, 128, 0.25);
+            margin-bottom: 16px;
+        }
+        .project-showcase-title {
+            font-size: 38px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+        .project-showcase-location {
+            font-size: 14px;
+            color: var(--text-muted);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+        .project-showcase-location i {
+            color: var(--accent);
+        }
+        .project-showcase-desc {
+            font-size: 15px;
+            color: var(--text-muted);
+            line-height: 1.7;
+            font-weight: 500;
+            margin-bottom: 24px;
+        }
+        .project-showcase-specs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            padding: 20px 0;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 28px;
+        }
+        .project-spec-item {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+        .project-spec-item strong {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .project-spec-item span {
+            font-size: 10.5px;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+        }
+        .project-showcase-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--font-body);
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.1rem;
+            color: var(--accent-blue);
+            padding-bottom: 4px;
+            border-bottom: 2px solid var(--accent-blue);
+            transition: var(--transition-smooth);
+        }
+        .project-showcase-cta:hover {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+            gap: 14px;
+        }
+        .project-showcase-cta i {
+            font-size: 11px;
+        }
+
+        @media (max-width: 991px) {
+            .project-showcase-grid {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            .project-showcase:nth-child(even) .project-showcase-grid {
+                direction: ltr;
+            }
+            .project-showcase-image img {
+                height: 320px;
+            }
+            .project-showcase-title {
+                font-size: 28px;
+            }
+        }
+        @media (max-width: 576px) {
+            .project-showcase-image img {
+                height: 240px;
+            }
+            .project-showcase-specs {
+                gap: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==========================================================================
+         TOP UTILITY HEADER
+         ========================================================================== -->
+    <div class="top-header">
+        <div class="container top-header-content">
+            <div class="top-header-info">
+                <span><i class="fa-solid fa-location-dot"></i> Ikota first gate, Lekki-Epe expressway, Lagos State</span>
+                <span><i class="fa-solid fa-phone"></i> 07078672120, 08057983846</span>
+                <span><i class="fa-solid fa-envelope"></i> info@vanolive.com</span>
+            </div>
+            <div>
+                <span><i class="fa-solid fa-scale-balanced text-gold"></i> 100% Legal Transparency</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         FLOATING GLASSMORPHIC NAVIGATION BAR
+         ========================================================================== -->
+    <header class="header-container">
+        <div class="container">
+            <nav class="navbar" id="main-navbar">
+                <a href="index.html" class="navbar-brand">
+                    <img src="logo.png" alt="VANOLIVE Logo">
+                </a>
+                
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="about.html" class="nav-link">About Us</a></li>
+                    <li><a href="services.html" class="nav-link">Services</a></li>
+                    <li><a href="properties.html" class="nav-link">Properties</a></li>
+                    <li><a href="projects.html" class="nav-link active">Projects</a></li>
+                    <li><a href="index.html#media" class="nav-link">Media</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    <li style="position: relative; margin-left: 8px;" class="nav-version-item">
+                        <a href="#" class="nav-link version-trigger" onclick="event.preventDefault(); this.nextElementSibling.classList.toggle('show');" style="font-size: 12px; font-weight: 700; letter-spacing: 0.5px;">v.1 <i class="fa-solid fa-chevron-down" style="font-size: 9px; margin-left: 4px;"></i></a>
+                        <div class="version-dropdown" style="display: none; position: absolute; top: 100%; left: 0; background: var(--primary); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; min-width: 160px; padding: 8px 0; z-index: 1000; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+                            <a href="projects2.html" style="display: block; padding: 10px 20px; color: rgba(255,255,255,0.85); font-size: 13px; font-weight: 600; transition: 0.2s; white-space: nowrap;">Modern v.2</a>
+                        </div>
+                    </li>
+                    <li class="nav-cta">
+                        <div class="button-borders">
+                            <a href="contact.html" class="primary-button">Get in Touch</a>
+                        </div>
+                    </li>
+                </ul>
+                
+                <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==========================================================================
+         SUBPAGE HERO BANNER
+         ========================================================================== -->
+    <section class="subpage-hero">
+        <div class="container">
+            <div class="subpage-hero-content">
+                <h1 class="subpage-title">Our Projects</h1>
+                <p class="subpage-subtitle">A portfolio of landmark developments — from luxury waterfront estates to integrated garden cities and soaring commercial towers.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         PROJECT SHOWCASE — EKO ATLANTIC LUXURY ESTATE
+         ========================================================================== -->
+    <section class="project-showcase">
+        <div class="container">
+            <div class="project-showcase-grid">
+                <div class="project-showcase-image">
+                    <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=2070&auto=format&fit=crop" alt="Eko Atlantic Luxury Estate">
+                </div>
+                <div>
+                    <span class="project-showcase-tag">Flagship</span>
+                    <h2 class="project-showcase-title">Eko Atlantic Luxury Estate</h2>
+                    <div class="project-showcase-location">
+                        <i class="fa-solid fa-location-dot"></i> Eko Atlantic City, Victoria Island, Lagos
+                    </div>
+                    <p class="project-showcase-desc">
+                        A landmark waterfront development spanning 10 hectares of reclaimed land on the Atlantic coast. This premium estate features 250 modern residential units, each designed with panoramic ocean views, private gardens, and smart-home technology. The development sets a new benchmark for coastal luxury living in West Africa.
+                    </p>
+                    <div class="project-showcase-specs">
+                        <div class="project-spec-item">
+                            <strong>10 Hectares</strong>
+                            <span>Land Area</span>
+                        </div>
+                        <div class="project-spec-item">
+                            <strong>250 Units</strong>
+                            <span>Residences</span>
+                        </div>
+                        <div class="project-spec-item">
+                            <strong>2025</strong>
+                            <span>Completion</span>
+                        </div>
+                        <div class="project-spec-item">
+                            <strong>Phase 1</strong>
+                            <span>Delivered</span>
+                        </div>
+                    </div>
+                    <a href="contact.html" class="project-showcase-cta">
+                        Inquire About This Project <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         PROJECT SHOWCASE — GREENVILLE GARDEN CITY
+         ========================================================================== -->
+    <section class="project-showcase">
+        <div class="container">
+            <div class="project-showcase-grid">
+                <div>
+                    <span class="project-showcase-tag">Ongoing</span>
+                    <h2 class="project-showcase-title">Greenville Garden City</h2>
+                    <div class="project-showcase-location">
+                        <i class="fa-solid fa-location-dot"></i> Ibeju-Lekki, Lagos State
+                    </div>
+                    <p class="project-showcase-desc">
+                        An integrated garden city development on a 25-hectare expanse in the emerging Ibeju-Lekki corridor. Greenville combines residential terraces, retail plazas, and green recreational spaces into a self-sustaining community. With 400 units across low-rise apartments and duplexes, it is designed for families seeking a harmonious blend of nature and modern urban convenience.
+                    </p>
+                    <div class="project-showcase-specs">
+                        <div class="project-spec-item">
+                            <strong>25 Hectares</strong>
+                            <span>Land Area</span>
+                        </div>
+                        <div class="project-spec-item">
+                            <strong>400 Units</strong>
+                            <span>Residences</span>
+                        </div>
+                        <div class="project-spec-item">
+                            <strong>2027</strong>
+                            <span>Est. Completion</span>
+                        </div>
+                        <div class="project-spec-item">
+                            <strong>40%</strong>
+                            <span>Sold Out</span>
+                        </div>
+                    </div>
+                    <a href="contact.html" class="project-showcase-cta">
+                        Inquire About This Project <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+                <div class="project-showcase-image">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2070&auto=format&fit=crop" alt="Greenville Garden City">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         PROJECT SHOWCASE — HARBOR LIGHTS TOWER
+         ========================================================================== -->
+    <section class="project-showcase">
+        <div class="container">
+            <div class="project-showcase-grid">
+                <div class="project-showcase-image">
+                    <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?q=80&w=2070&auto=format&fit=crop" alt="Harbor Lights Tower">
+                </div>
+                <div>
+                    <span class="project-showcase-tag">Commercial</span>
+                    <h2 class="project-showcase-title">Harbor Lights Tower</h2>
+                    <div class="project-showcase-location">
+                        <i class="fa-solid fa-location-dot"></i> Marina, Lagos Island
+                    </div>
+                    <p class="project-showcase-desc">
+                        A 22-storey mixed-use commercial tower in the heart of Lagos Marina. Featuring Grade-A office spaces, a boutique hotel, and rooftop dining with panoramic views of the Atlantic skyline. Harbor Lights Tower is designed to LEED certification standards, incorporating energy-efficient systems and smart building management for a premium corporate environment.
+                    </p>
+                    <div class="project-showcase-specs">
+                        <div class="project-spec-item">
+                            <strong>22 Floors</strong>
+                            <span>Storeys</span>
+                        </div>
+                        <div class="project-spec-item">
+                            <strong>15,000 m&sup2;</strong>
+                            <span>Gross Area</span>
+                        </div>
+                        <div class="project-spec-item">
+                            <strong>2028</strong>
+                            <span>Est. Completion</span>
+                        </div>
+                        <div class="project-spec-item">
+                            <strong>LEED</strong>
+                            <span>Certified</span>
+                        </div>
+                    </div>
+                    <a href="contact.html" class="project-showcase-cta">
+                        Inquire About This Project <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         CALLOUT CTA
+         ========================================================================== -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-box">
+                <h2>Have a Project in Mind?<span>Let's Build Together</span></h2>
+                <p>Whether it's a residential development, commercial tower, or community master plan — VANOLIVE brings structural integrity, legal transparency, and decades of expertise to every project.</p>
+                <div class="button-borders">
+                    <a href="contact.html" class="primary-button">Start Your Project <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         PROFESSIONAL AGENCY FOOTER
+         ========================================================================== -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                
+                <div class="footer-column">
+                    <img src="logo.png" class="footer-logo" alt="VANOLIVE Logo">
+                    <p>Distilling decades of industry heritage into a modern company dedicated to transforming African property ownership through legal transparency and structural integrity.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Directory</h3>
+                    <ul class="footer-links-list">
+                        <li><a href="index.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Home</a></li>
+                        <li><a href="about.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> About Us</a></li>
+                        <li><a href="services.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Services</a></li>
+                        <li><a href="properties.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Properties</a></li>
+                        <li><a href="projects.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Projects</a></li>
+                        <li><a href="contact.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Core Solutions</h3>
+                    <ul class="footer-links-list">
+                        <li><a href="services.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Land Acquisition</a></li>
+                        <li><a href="services.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Building Construction</a></li>
+                        <li><a href="services.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Property Development</a></li>
+                        <li><a href="services.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Facility Management</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Head Office</h3>
+                    <div class="footer-contact-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>Ikota first gate, Lekki-Epe expressway, Lagos State, Nigeria.</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="fa-solid fa-phone"></i>
+                        <span>07078672120, 08057983846</span>
+                    </div>
+                </div>
+                
+            </div>
+            
+            <div class="footer-bottom">
+                <span>&copy; 2026 VANOLIVE Development. All Rights Reserved.</span>
+                <span>Designed with Structural Integrity & Legal Transparency.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================================================
+         LIGHTWEIGHT INTERACTIVE JAVASCRIPT
+         ========================================================================== -->
+    <script>
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const navMenu = document.getElementById('nav-menu');
+        const toggleIcon = mobileToggle.querySelector('i');
+
+        mobileToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            if (navMenu.classList.contains('active')) {
+                toggleIcon.className = 'fa-solid fa-xmark';
+            } else {
+                toggleIcon.className = 'fa-solid fa-bars';
+            }
+        });
+
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                toggleIcon.className = 'fa-solid fa-bars';
+            });
+        });
+
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.nav-version-item')) {
+                document.querySelectorAll('.version-dropdown').forEach(function(d) { d.classList.remove('show'); });
+            }
+        });
+    </script>
+</body>
+</html>

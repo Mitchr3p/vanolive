@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services | VANOLIVE Premium Real Estate & Construction</title>
+
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="modern-design-system.css">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 24px;
+            cursor: pointer;
+            padding: 4px;
+        }
+
+        @media (max-width: 992px) {
+            .mobile-toggle {
+                display: block;
+            }
+
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(8, 44, 34, 0.98);
+                backdrop-filter: blur(15px);
+                -webkit-backdrop-filter: blur(15px);
+                flex-direction: column;
+                padding: 20px 30px;
+                border-radius: 0 0 var(--radius-md) var(--radius-md);
+                border: 1px solid rgba(255, 255, 255, 0.08);
+                border-top: none;
+                gap: 16px;
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .navbar {
+                position: relative;
+                flex-wrap: wrap;
+            }
+        }
+
+        .service-card {
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: var(--shadow-soft);
+            padding: 40px;
+            border: var(--border-soft);
+            transition: var(--transition-normal);
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-premium);
+        }
+
+        .service-icon-box {
+            width: 60px;
+            height: 60px;
+            border-radius: var(--radius-md);
+            background: rgba(197, 168, 128, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--gold);
+            margin-bottom: 24px;
+            transition: var(--transition-normal);
+        }
+
+        .service-card:hover .service-icon-box {
+            background: var(--gold);
+            color: var(--navy-deep);
+        }
+
+        .service-card-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--navy-deep);
+            margin-bottom: 16px;
+        }
+
+        .service-card-desc {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-bottom: 12px;
+        }
+
+        .scope-label {
+            font-size: 11px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--navy-mid);
+            margin-bottom: 14px;
+            display: block;
+            margin-top: 24px;
+        }
+
+        .scope-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .scope-tag {
+            font-size: 12px;
+            padding: 6px 14px;
+            background: var(--bg-canvas);
+            border-radius: 50px;
+            color: var(--text-muted);
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .scope-tag i {
+            color: var(--crimson);
+            font-size: 10px;
+        }
+
+        .subpage-hero-title {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 20px;
+            line-height: 1.15;
+        }
+
+        .subpage-hero-desc {
+            font-size: 16px;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.75;
+            max-width: 650px;
+        }
+
+        @media (max-width: 768px) {
+            .subpage-hero-title {
+                font-size: 36px;
+            }
+        }
+
+        .cta-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border-radius: var(--radius-full);
+            background-color: var(--gold);
+            color: var(--navy-deep);
+            padding: 16px 36px;
+            font-family: var(--font-sans);
+            font-weight: 700;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            cursor: pointer;
+            border: none;
+            transition: var(--transition-normal);
+        }
+
+        .cta-btn:hover {
+            background-color: var(--gold-hover);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(197, 168, 128, 0.25);
+        }
+
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+
+        .version-dropdown.show { display: block !important; }
+        .version-dropdown a:hover { background: rgba(255,255,255,0.1); color: var(--gold); }
+    </style>
+</head>
+<body>
+
+    <!-- ==========================================================================
+         TOP HEADER
+         ========================================================================== -->
+    <div class="top-header">
+        <div class="container top-header-content">
+            <span><i class="fa-solid fa-location-dot"></i> Ikota first gate, Lekki-Epe expressway, Lagos State</span>
+            <div class="top-header-links">
+                <span><i class="fa-solid fa-phone"></i> 07078672120, 08057983846</span>
+                <a href="#">Privacy Policy</a>
+                <a href="#">Legal</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         GLASSMORPHIC NAVIGATION
+         ========================================================================== -->
+    <header class="header-nav" id="headerNav">
+        <div class="container">
+            <nav class="navbar" id="mainNavbar">
+                <a href="index2.html" class="navbar-brand">
+                    <img src="logo.png" alt="VANOLIVE Logo" style="height: 32px; width: auto;">
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="index2.html" class="nav-link">Home</a></li>
+                    <li><a href="about2.html" class="nav-link">About Us</a></li>
+                    <li><a href="services2.html" class="nav-link active">Services</a></li>
+                    <li><a href="properties2.html" class="nav-link">Properties</a></li>
+                    <li><a href="projects2.html" class="nav-link">Projects</a></li>
+                    <li><a href="contact2.html" class="nav-link">Contact</a></li>
+                    <li style="position: relative;" class="nav-version-item">
+                        <a href="#" class="nav-link version-trigger" onclick="event.preventDefault(); this.nextElementSibling.classList.toggle('show');">v.2 <i class="fa-solid fa-chevron-down" style="font-size: 10px; margin-left: 4px;"></i></a>
+                        <div class="version-dropdown" style="display: none; position: absolute; top: 100%; left: 0; background: var(--navy-deep); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; min-width: 160px; padding: 8px 0; z-index: 1000;">
+                            <a href="services.html" style="display: block; padding: 10px 20px; color: rgba(255,255,255,0.8); font-size: 13px; font-weight: 600; transition: 0.2s;">Original v.1</a>
+                        </div>
+                    </li>
+                </ul>
+                <div style="display: flex; align-items: center; gap: 16px;">
+                    <button class="navbar-search" aria-label="Search"><i class="fa-solid fa-search"></i></button>
+                    <a href="contact2.html" class="btn btn-mini-pill">Get in Touch</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==========================================================================
+         SUBPAGE HERO - Gradient Banner
+         ========================================================================== -->
+    <section class="hero-gradient-sec" style="padding: 160px 0 80px;">
+        <div class="container" style="position: relative; z-index: 2; text-align: center;">
+            <h1 class="subpage-hero-title">Our Services</h1>
+            <p class="subpage-hero-desc" style="margin: 0 auto;">
+                We combine engineering expertise and developer heritage to offer reliable, transparent, and luxury-tier real estate services across the landscape.
+            </p>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         SERVICES INTRO - Dark Section (team-philosophy-sec style)
+         ========================================================================== -->
+    <section class="team-philosophy-sec">
+        <div class="container">
+            <div class="team-philosophy-grid">
+
+                <div class="team-philosophy-content">
+                    <span class="section-tagline tag-white">What We Offer</span>
+                    <h2 class="team-philosophy-title">End-to-end real estate solutions built on integrity.</h2>
+                    <p class="team-philosophy-desc">
+                        From the moment you begin your property search to the day you receive your keys, <strong style="color:var(--white);">VANOLIVE</strong> provides comprehensive support across every phase of the real estate lifecycle. Our integrated approach means you deal with one trusted partner for acquisition, construction, development, and ongoing management.
+                    </p>
+                    <p class="team-philosophy-desc">
+                        Every service we offer is anchored in our core principles: <strong style="color:var(--white);">structural integrity</strong>, <strong style="color:var(--white);">legal transparency</strong>, and <strong style="color:var(--white);">accessible excellence</strong>. We do not cut corners, and we do not compromise on quality.
+                    </p>
+                </div>
+
+                <div class="team-philosophy-content">
+                    <span class="section-tagline tag-white">Our Approach</span>
+                    <h2 class="team-philosophy-title">Integrated service delivery across the property value chain.</h2>
+                    <p class="team-philosophy-desc">
+                        Our team of licensed structural engineers, legal experts, and real estate professionals work collaboratively to ensure every project meets the highest standards. We manage the entire value chain — from land sourcing and title verification to construction supervision and facility management.
+                    </p>
+                    <p class="team-philosophy-desc">
+                        This integrated model reduces friction, eliminates miscommunication, and delivers a seamless experience for our clients. You are never left wondering who is responsible for what.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         SERVICES GRID - Light Section (card-section-sec)
+         ========================================================================== -->
+    <section class="card-section-sec">
+        <div class="container">
+
+            <span class="section-tagline">Our Expertise</span>
+            <h2 style="font-size: 36px; margin-bottom: 16px; color: var(--navy-deep);">What We Deliver</h2>
+            <p style="font-size: 15px; color: var(--text-muted); margin-bottom: 50px; max-width: 580px;">
+                Four core service pillars that cover every aspect of real estate — from land acquisition to long-term asset management.
+            </p>
+
+            <div class="grid-2">
+
+                <!-- Card 1: Property Acquisition & Sales -->
+                <div class="service-card">
+                    <div class="service-icon-box">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                    </div>
+                    <h3 class="service-card-title">Property Acquisition & Sales</h3>
+                    <p class="service-card-desc">
+                        We simplify the complexities of the property market in highly sought-after corridors. Every single transaction is anchored in verified documentation, eliminating future ownership friction. Our legal team conducts thorough due diligence on every property before it ever reaches our listings.
+                    </p>
+                    <p class="service-card-desc">
+                        Whether you are a first-time buyer, a seasoned investor, or a land-banking client, our acquisition process is designed to protect your interests at every stage — from initial offer to final title handover.
+                    </p>
+                    <span class="scope-label">Included in Scope:</span>
+                    <div class="scope-tags">
+                        <span class="scope-tag"><i class="fa-solid fa-check"></i> C of O Verification</span>
+                        <span class="scope-tag"><i class="fa-solid fa-check"></i> Governor's Consent</span>
+                        <span class="scope-tag"><i class="fa-solid fa-check"></i> Registered Surveys</span>
+                        <span class="scope-tag"><i class="fa-solid fa-check"></i> Plot Allocations</span>
+                        <span class="scope-tag"><i class="fa-solid fa-check"></i> Title Insurance</span>
+                        <span class="scope-tag"><i class="fa-solid fa-check"></i> Legal Advisory</span>
+                    </div>
+                </div>
+
+                <!-- Card 2: Building & Construction -->
+                <div class="service-card">
+                    <div class="service-icon-box">
+                        <i class="fa-solid fa-helmet-safety"></i>
+                    </div>
+                    <h3 class="service-card-title">Building & Construction</h3>
+                    <p class="service-card-desc">
+                        Our technical workforce manages structural framing, foundation safety, and masonry. We translate architectural blueprints into premium, durable concrete realities that meet safety standards. Every project is supervised by licensed structural engineers with decades of combined experience.
+                    </p>
+                    <p class="service-card-desc">
+                        We source building materials directly from certified manufacturers, eliminating intermediary markups and ensuring that only the highest-grade materials go into your home. Our construction timelines are realistic and strictly adhered to.
+                    </p>
+                    <span class="scope-label">Included in Scope:</span>
+                    <div class="scope-tags">
+                        <span class="scope-tag"><i class="fa-solid fa-check"></i> Foundation Engineering</span>
+                        <span class="scope-tag"><i class="fa-solid fa-check"></i> Concrete Frameworks</span>
+                        <span class="scope-tag"><i class="fa-solid fa-check"></i> Site Supervision</span>
+                        <span class="scope-tag"><i class="fa-solid fa-check"></i> Quality Controls</span>
+                        <span class="scope-tag"><i class="fa-solid fa-check"></i> MEP Installation</span>
+                        <span class="scope-tag"><i class="fa-solid fa-check"></i> Finishing & Interiors</span>
+                    </div>
+                </div>
+
+                <!-- Card 3: Property Development -->
+                <div class="service-card">
+                    <div class="service-icon-box">
+                        <i class="fa-solid fa-city"></i>
+                    </div>
+                    <h3 class="service-card-title">Property Development</h3>
+                    <p class="service-card-desc">
+                        We specialize in planning, structuring, and constructing entire residential estates. Our developments integrate security structures and green technology to optimize long-term asset values. From master site planning to utility infrastructure, we handle every detail.
+                    </p>
+                    <p class="service-card-desc">
+                        Each VANOLIVE estate is designed with modern living in mind — featuring gated security, dedicated power infrastructure, drainage systems, and green spaces. We build communities, not just houses.
+                    </p>
+                    <span class="scope-label">Included in Scope:</span>
+                    <div class="scope-tags">
+                        <span class="scope-tag"><i class="fa-solid fa-check"></i> Master Site Planning</span>
+                        <span class="scope-tag"><i class="fa-solid fa-check"></i> Drainage Systems</span>
+                        <span class="scope-tag"><i class="fa-solid fa-check"></i> Gated Security Grids</span>
+                        <span class="scope-tag"><i class="fa-solid fa-check"></i> Utility Infrastructures</span>
+                        <span class="scope-tag"><i class="fa-solid fa-check"></i> Road Networks</span>
+                        <span class="scope-tag"><i class="fa-solid fa-check"></i> Landscaping & Green Areas</span>
+                    </div>
+                </div>
+
+                <!-- Card 4: Facility Management -->
+                <div class="service-card">
+                    <div class="service-icon-box">
+                        <i class="fa-solid fa-screwdriver-wrench"></i>
+                    </div>
+                    <h3 class="service-card-title">Facility Management</h3>
+                    <p class="service-card-desc">
+                        We ensure our gated communities maintain their high-end standards post-occupancy. From routine structural checks to professional security logistics, we safeguard your investments. Our facility management team is available around the clock.
+                    </p>
+                    <p class="service-card-desc">
+                        We believe that the value of a property is determined not just by its construction, but by how well it is maintained over time. Our proactive maintenance programs prevent small issues from becoming costly repairs.
+                    </p>
+                    <span class="scope-label">Included in Scope:</span>
+                    <div class="scope-tags">
+                        <span class="scope-tag"><i class="fa-solid fa-check"></i> Facility Audits</span>
+                        <span class="scope-tag"><i class="fa-solid fa-check"></i> 24/7 Security Protocols</span>
+                        <span class="scope-tag"><i class="fa-solid fa-check"></i> Waste Logistics</span>
+                        <span class="scope-tag"><i class="fa-solid fa-check"></i> Upkeep & Repairs</span>
+                        <span class="scope-tag"><i class="fa-solid fa-check"></i> Common Area Maintenance</span>
+                        <span class="scope-tag"><i class="fa-solid fa-check"></i> Utility Management</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         CTA SECTION - Dark Background (team-philosophy-sec style)
+         ========================================================================== -->
+    <section class="team-philosophy-sec" style="text-align: center;">
+        <div class="container">
+            <div style="max-width: 680px; margin: 0 auto;">
+                <span class="section-tagline tag-white" style="justify-content: center;">Get in Touch</span>
+                <h2 style="font-size: 38px; color: var(--white); margin-bottom: 20px; line-height: 1.2;">
+                    Ready to get started on your <span style="font-family: var(--font-serif); font-style: italic; font-weight: 500; color: var(--gold);">next project?</span>
+                </h2>
+                <p style="font-size: 15px; color: rgba(255, 255, 255, 0.75); line-height: 1.75; margin-bottom: 36px;">
+                    Speak with our expert team today to discuss your real estate needs — whether you are looking to acquire land, build your dream home, or invest in a premium development.
+                </p>
+                <a href="contact2.html" class="cta-btn">
+                    Consult an Expert <i class="fa-solid fa-comments"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         FOOTER (footer-sec)
+         ========================================================================== -->
+    <footer class="footer-sec">
+        <div class="container">
+            <div class="footer-grid">
+
+                <div>
+                    <div class="footer-logo">
+                        <span class="navbar-brand-icon" aria-hidden="true" style="width:24px; height:24px; font-size:12px; display:inline-flex; margin-right:8px; vertical-align:middle;"><span>◆</span></span>
+                        VANOLIVE
+                    </div>
+                    <p class="footer-desc">
+                        Distilling decades of industry heritage into a modern company dedicated to transforming African property ownership through legal transparency and structural integrity.
+                    </p>
+                    <div class="footer-socials">
+                        <a href="#" class="footer-social-icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="footer-social-icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="footer-social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#" class="footer-social-icon" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="footer-heading-col">Directory</h3>
+                    <ul class="footer-menu-links">
+                        <li><a href="index2.html">Home</a></li>
+                        <li><a href="about2.html">About Us</a></li>
+                        <li><a href="services2.html">Services</a></li>
+                        <li><a href="properties2.html">Properties</a></li>
+                        <li><a href="projects2.html">Projects</a></li>
+                        <li><a href="contact2.html">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-heading-col">Core Solutions</h3>
+                    <ul class="footer-menu-links">
+                        <li><a href="services2.html">Land Acquisition</a></li>
+                        <li><a href="services2.html">Building Construction</a></li>
+                        <li><a href="services2.html">Property Development</a></li>
+                        <li><a href="services2.html">Facility Management</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="footer-heading-col">Head Office</h3>
+                    <div class="footer-contact-info">
+                        <span><i class="fa-solid fa-location-dot"></i> Ikota first gate, Lekki-Epe expressway, Lagos State, Nigeria.</span>
+                        <span><i class="fa-solid fa-phone"></i> 07078672120, 08057983846</span>
+                        <span><i class="fa-solid fa-envelope"></i> info@vanolive.com</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom-sec">
+                <span>&copy; 2026 VANOLIVE Development. All Rights Reserved.</span>
+                <span>Designed with <strong style="color: var(--white);">Structural Integrity</strong> &amp; <strong style="color: var(--white);">Legal Transparency</strong>.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================================================
+         WHATSAPP FLOAT
+         ========================================================================== -->
+    <a href="https://wa.me/2347078672120" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- ==========================================================================
+         JAVASCRIPT
+         ========================================================================== -->
+    <script>
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const navMenu = document.getElementById('nav-menu');
+        const toggleIcon = mobileToggle.querySelector('i');
+
+        mobileToggle.addEventListener('click', function () {
+            navMenu.classList.toggle('active');
+            if (navMenu.classList.contains('active')) {
+                toggleIcon.className = 'fa-solid fa-xmark';
+            } else {
+                toggleIcon.className = 'fa-solid fa-bars';
+            }
+        });
+
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(function (link) {
+            link.addEventListener('click', function () {
+                navMenu.classList.remove('active');
+                toggleIcon.className = 'fa-solid fa-bars';
+            });
+        });
+
+        const mainNavbar = document.getElementById('mainNavbar');
+        const headerNav = document.getElementById('headerNav');
+        window.addEventListener('scroll', function () {
+            if (window.scrollY > 80) {
+                headerNav.style.background = 'rgba(0, 18, 34, 0.95)';
+                headerNav.style.backdropFilter = 'blur(15px)';
+                mainNavbar.style.borderColor = 'rgba(255, 255, 255, 0.08)';
+            } else {
+                headerNav.style.background = 'transparent';
+                headerNav.style.backdropFilter = 'none';
+                mainNavbar.style.borderColor = 'rgba(255, 255, 255, 0.15)';
+            }
+        });
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.nav-version-item')) {
+                document.querySelectorAll('.version-dropdown').forEach(function(d) { d.classList.remove('show'); });
+            }
+        });
+    </script>
+
+</body>
+</html>

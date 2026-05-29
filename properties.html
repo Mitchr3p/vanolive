@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Properties | VANOLIVE Premium Real Estate & Construction</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="properties.css">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .version-dropdown.show { display: block !important; }
+        .version-dropdown a:hover { background: rgba(255,255,255,0.1); }
+    </style>
+</head>
+<body>
+
+    <!-- ==========================================================================
+         TOP UTILITY HEADER
+         ========================================================================== -->
+    <div class="top-header">
+        <div class="container top-header-content">
+            <div class="top-header-info">
+                <span><i class="fa-solid fa-location-dot"></i> Ikota first gate, Lekki-Epe expressway, Lagos State</span>
+                <span><i class="fa-solid fa-phone"></i> 07078672120, 08057983846</span>
+                <span><i class="fa-solid fa-envelope"></i> info@vanolive.com</span>
+            </div>
+            <div>
+                <span><i class="fa-solid fa-scale-balanced text-gold"></i> 100% Legal Transparency</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         FLOATING GLASSMORPHIC NAVIGATION BAR
+         ========================================================================== -->
+    <header class="header-container">
+        <div class="container">
+            <nav class="navbar" id="main-navbar">
+                <a href="index.html" class="navbar-brand">
+                    <img src="logo.png" alt="VANOLIVE Logo">
+                </a>
+
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="about.html" class="nav-link">About Us</a></li>
+                    <li><a href="services.html" class="nav-link">Services</a></li>
+                    <li><a href="properties.html" class="nav-link active">Properties</a></li>
+                    <li><a href="projects.html" class="nav-link">Projects</a></li>
+                    <li><a href="index.html#media" class="nav-link">Media</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    <li style="position: relative; margin-left: 8px;" class="nav-version-item">
+                        <a href="#" class="nav-link version-trigger" onclick="event.preventDefault(); this.nextElementSibling.classList.toggle('show');" style="font-size: 12px; font-weight: 700; letter-spacing: 0.5px;">v.1 <i class="fa-solid fa-chevron-down" style="font-size: 9px; margin-left: 4px;"></i></a>
+                        <div class="version-dropdown" style="display: none; position: absolute; top: 100%; left: 0; background: var(--primary); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; min-width: 160px; padding: 8px 0; z-index: 1000; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+                            <a href="properties2.html" style="display: block; padding: 10px 20px; color: rgba(255,255,255,0.85); font-size: 13px; font-weight: 600; transition: 0.2s; white-space: nowrap;">Modern v.2</a>
+                        </div>
+                    </li>
+                    <li class="nav-cta">
+                        <div class="button-borders">
+                            <a href="contact.html" class="primary-button">Get in Touch</a>
+                        </div>
+                    </li>
+                </ul>
+
+                <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==========================================================================
+         SUBPAGE HERO BANNER
+         ========================================================================== -->
+    <section class="subpage-hero">
+        <div class="container">
+            <div class="subpage-hero-content">
+                <h1 class="subpage-title">Explore Our Properties</h1>
+                <p class="subpage-subtitle">A curated selection of premium residential estates, luxury villas, and verified landed investments across Lagos's most sought-after corridors.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         FILTER BAR + PROPERTIES GRID
+         ========================================================================== -->
+    <section class="properties-page">
+        <div class="container">
+
+            <!-- Category Filter Bar -->
+            <div class="filter-bar" id="filter-bar">
+                <button class="filter-btn active" data-filter="all">All Properties</button>
+                <button class="filter-btn" data-filter="duplex">Duplexes</button>
+                <button class="filter-btn" data-filter="villa">Villas</button>
+                <button class="filter-btn" data-filter="land">Landed Plots</button>
+                <button class="filter-btn" data-filter="luxury">Luxury Estates</button>
+            </div>
+
+            <!-- Properties Grid -->
+            <div class="properties-grid" id="properties-grid">
+
+                <!-- Card 1: The Olive Duplex -->
+                <div class="property-card" data-category="duplex">
+                    <div class="property-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1627141234469-24711efb373c?q=80&w=1169&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                            alt="The Olive Duplex exterior">
+                        <span class="property-price-pill">₦85,000,000</span>
+                        <a href="listing.html" class="property-arrow-btn" aria-label="View details">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                    <div class="property-info">
+                        <h3 class="property-title">The Olive Duplex</h3>
+                        <div class="property-location">
+                            <i class="fa-solid fa-location-dot"></i> Lekki-Epe Expressway, Lagos State
+                        </div>
+                        <div class="property-specs">
+                            <div class="spec-item"><i class="fa-solid fa-bed"></i> 3 Bedrooms</div>
+                            <div class="spec-item"><i class="fa-solid fa-bath"></i> 3 Bathrooms</div>
+                            <div class="spec-item"><i class="fa-solid fa-maximize"></i> 320m²</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: The Forest Villa -->
+                <div class="property-card" data-category="villa">
+                    <div class="property-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1592595896616-c37162298647?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                            alt="The Forest Villa exterior">
+                        <span class="property-price-pill">₦120,000,000</span>
+                        <a href="listing.html" class="property-arrow-btn" aria-label="View details">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                    <div class="property-info">
+                        <h3 class="property-title">The Forest Villa</h3>
+                        <div class="property-location">
+                            <i class="fa-solid fa-location-dot"></i> Ikota Gate, Lekki, Lagos State
+                        </div>
+                        <div class="property-specs">
+                            <div class="spec-item"><i class="fa-solid fa-bed"></i> 4 Bedrooms</div>
+                            <div class="spec-item"><i class="fa-solid fa-bath"></i> 4 Bathrooms</div>
+                            <div class="spec-item"><i class="fa-solid fa-maximize"></i> 450m²</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: The Ivory Heights -->
+                <div class="property-card" data-category="duplex">
+                    <div class="property-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                            alt="The Ivory Heights duplex">
+                        <span class="property-price-pill">₦95,000,000</span>
+                        <a href="listing.html" class="property-arrow-btn" aria-label="View details">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                    <div class="property-info">
+                        <h3 class="property-title">The Ivory Heights</h3>
+                        <div class="property-location">
+                            <i class="fa-solid fa-location-dot"></i> Lekki Phase 1, Lagos State
+                        </div>
+                        <div class="property-specs">
+                            <div class="spec-item"><i class="fa-solid fa-bed"></i> 4 Bedrooms</div>
+                            <div class="spec-item"><i class="fa-solid fa-bath"></i> 3 Bathrooms</div>
+                            <div class="spec-item"><i class="fa-solid fa-maximize"></i> 380m²</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4: The Oak Mansion -->
+                <div class="property-card" data-category="luxury">
+                    <div class="property-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1613977257363-707ba9348227?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                            alt="The Oak Mansion luxury estate">
+                        <span class="property-price-pill">₦250,000,000</span>
+                        <a href="listing.html" class="property-arrow-btn" aria-label="View details">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                    <div class="property-info">
+                        <h3 class="property-title">The Oak Mansion</h3>
+                        <div class="property-location">
+                            <i class="fa-solid fa-location-dot"></i> Banana Island, Lagos State
+                        </div>
+                        <div class="property-specs">
+                            <div class="spec-item"><i class="fa-solid fa-bed"></i> 5 Bedrooms</div>
+                            <div class="spec-item"><i class="fa-solid fa-bath"></i> 5 Bathrooms</div>
+                            <div class="spec-item"><i class="fa-solid fa-maximize"></i> 520m²</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5: The Sapphire Court -->
+                <div class="property-card" data-category="duplex">
+                    <div class="property-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                            alt="The Sapphire Court interior living area">
+                        <span class="property-price-pill">₦65,000,000</span>
+                        <a href="listing.html" class="property-arrow-btn" aria-label="View details">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                    <div class="property-info">
+                        <h3 class="property-title">The Sapphire Court</h3>
+                        <div class="property-location">
+                            <i class="fa-solid fa-location-dot"></i> Victoria Garden City, Lagos State
+                        </div>
+                        <div class="property-specs">
+                            <div class="spec-item"><i class="fa-solid fa-bed"></i> 3 Bedrooms</div>
+                            <div class="spec-item"><i class="fa-solid fa-bath"></i> 2 Bathrooms</div>
+                            <div class="spec-item"><i class="fa-solid fa-maximize"></i> 280m²</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6: The Amber Villa -->
+                <div class="property-card" data-category="villa">
+                    <div class="property-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?q=80&w=1175&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                            alt="The Amber Villa luxury home">
+                        <span class="property-price-pill">₦180,000,000</span>
+                        <a href="listing.html" class="property-arrow-btn" aria-label="View details">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                    <div class="property-info">
+                        <h3 class="property-title">The Amber Villa</h3>
+                        <div class="property-location">
+                            <i class="fa-solid fa-location-dot"></i> Ikoyi, Lagos State
+                        </div>
+                        <div class="property-specs">
+                            <div class="spec-item"><i class="fa-solid fa-bed"></i> 4 Bedrooms</div>
+                            <div class="spec-item"><i class="fa-solid fa-bath"></i> 4 Bathrooms</div>
+                            <div class="spec-item"><i class="fa-solid fa-maximize"></i> 410m²</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 7: The Cedar Estate Plot -->
+                <div class="property-card" data-category="land">
+                    <div class="property-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?q=80&w=1032&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                            alt="The Cedar Estate Plot aerial land view">
+                        <span class="property-price-pill">₦18,000,000 <span style="font-size:10px; font-weight:normal">/ plot</span></span>
+                        <a href="listing.html" class="property-arrow-btn" aria-label="View details">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                    <div class="property-info">
+                        <h3 class="property-title">The Cedar Estate Plot</h3>
+                        <div class="property-location">
+                            <i class="fa-solid fa-location-dot"></i> Ibeju-Lekki, Lagos State
+                        </div>
+                        <div class="property-specs">
+                            <div class="spec-item"><i class="fa-solid fa-file-invoice"></i> C of O</div>
+                            <div class="spec-item"><i class="fa-solid fa-chart-area"></i> Fully Surveyed</div>
+                            <div class="spec-item"><i class="fa-solid fa-maximize"></i> 500m²</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 8: The Granite Residence -->
+                <div class="property-card" data-category="villa">
+                    <div class="property-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                            alt="The Granite Residence modern exterior">
+                        <span class="property-price-pill">₦78,000,000</span>
+                        <a href="listing.html" class="property-arrow-btn" aria-label="View details">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                    <div class="property-info">
+                        <h3 class="property-title">The Granite Residence</h3>
+                        <div class="property-location">
+                            <i class="fa-solid fa-location-dot"></i> Lekki Phase 2, Lagos State
+                        </div>
+                        <div class="property-specs">
+                            <div class="spec-item"><i class="fa-solid fa-bed"></i> 3 Bedrooms</div>
+                            <div class="spec-item"><i class="fa-solid fa-bath"></i> 3 Bathrooms</div>
+                            <div class="spec-item"><i class="fa-solid fa-maximize"></i> 340m²</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 9: Vanolive Prime Lands -->
+                <div class="property-card" data-category="land">
+                    <div class="property-img-wrapper">
+                        <img src="https://images.unsplash.com/photo-1582407947304-fd86f028f716?q=80&w=1296&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+                            alt="Vanolive Prime Lands development">
+                        <span class="property-price-pill">₦25,000,000 <span style="font-size:10px; font-weight:normal">/ plot</span></span>
+                        <a href="listing.html" class="property-arrow-btn" aria-label="View details">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </a>
+                    </div>
+                    <div class="property-info">
+                        <h3 class="property-title">Vanolive Prime Lands</h3>
+                        <div class="property-location">
+                            <i class="fa-solid fa-location-dot"></i> Lekki Corridor, Lagos State
+                        </div>
+                        <div class="property-specs">
+                            <div class="spec-item"><i class="fa-solid fa-file-invoice"></i> C of O</div>
+                            <div class="spec-item"><i class="fa-solid fa-chart-area"></i> Fully Surveyed</div>
+                            <div class="spec-item"><i class="fa-solid fa-maximize"></i> 600m²</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         PROFESSIONAL AGENCY FOOTER
+         ========================================================================== -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+
+                <div class="footer-column">
+                    <img src="logo.png" class="footer-logo" alt="VANOLIVE Logo">
+                    <p>Distilling decades of industry heritage into a modern company dedicated to transforming African property ownership through legal transparency and structural integrity.</p>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Directory</h3>
+                    <ul class="footer-links-list">
+                        <li><a href="index.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Home</a></li>
+                        <li><a href="about.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> About Us</a></li>
+                        <li><a href="services.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Services</a></li>
+                        <li><a href="properties.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Properties</a></li>
+                        <li><a href="projects.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Projects</a></li>
+                        <li><a href="contact.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Core Solutions</h3>
+                    <ul class="footer-links-list">
+                        <li><a href="services.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Land Acquisition</a></li>
+                        <li><a href="services.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Building Construction</a></li>
+                        <li><a href="services.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Property Development</a></li>
+                        <li><a href="services.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Facility Management</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h3>Head Office</h3>
+                    <div class="footer-contact-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>Ikota first gate, Lekki-Epe expressway, Lagos State, Nigeria.</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="fa-solid fa-phone"></i>
+                        <span>07078672120, 08057983846</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; 2026 VANOLIVE Development. All Rights Reserved.</span>
+                <span>Designed with Structural Integrity & Legal Transparency.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================================================
+         LIGHTWEIGHT INTERACTIVE JAVASCRIPT
+         ========================================================================== -->
+    <script>
+        // Interactive Mobile Toggle Menu handler
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const navMenu = document.getElementById('nav-menu');
+        const toggleIcon = mobileToggle.querySelector('i');
+
+        mobileToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            if (navMenu.classList.contains('active')) {
+                toggleIcon.className = 'fa-solid fa-xmark';
+            } else {
+                toggleIcon.className = 'fa-solid fa-bars';
+            }
+        });
+
+        const navLinks = document.querySelectorAll('.nav-link');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                navMenu.classList.remove('active');
+                toggleIcon.className = 'fa-solid fa-bars';
+            });
+        });
+
+        // Navbar scroll effect
+        const mainNavbar = document.getElementById('main-navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                mainNavbar.style.background = 'rgba(3, 24, 19, 0.95)';
+                mainNavbar.style.padding = '8px 25px';
+            } else {
+                mainNavbar.style.background = 'rgba(6, 44, 34, 0.75)';
+                mainNavbar.style.padding = '12px 35px';
+            }
+        });
+
+        // Filter bar functionality
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const propertyCards = document.querySelectorAll('.property-card');
+
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                // Update active button
+                filterButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filter = btn.dataset.filter;
+
+                // Show/hide cards
+                propertyCards.forEach(card => {
+                    if (filter === 'all' || card.dataset.category === filter) {
+                        card.style.display = '';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.nav-version-item')) {
+                document.querySelectorAll('.version-dropdown').forEach(function(d) { d.classList.remove('show'); });
+            }
+        });
+    </script>
+</body>
+</html>

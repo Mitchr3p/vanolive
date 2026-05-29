@@ -1,0 +1,94 @@
+/* ==========================================================================
+   VANOLIVE - Properties Listing Page
+   Additional styles specific to the full properties listing page.
+   Imports the main stylesheet.
+   ========================================================================== */
+@import url('styles.css');
+
+/* ==========================================================================
+   Properties Page Layout
+   ========================================================================== */
+.properties-page {
+    padding: 140px 0 100px;
+    background-color: var(--bg-warm);
+    min-height: 100vh;
+}
+
+/* ==========================================================================
+   Filter / Category Toolbar
+   ========================================================================== */
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 50px;
+    padding: 24px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.filter-btn {
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    padding: 10px 24px;
+    border: 1.5px solid var(--border-color);
+    background: var(--white);
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    border-radius: var(--border-radius-sm);
+}
+
+.filter-btn:hover {
+    border-color: var(--accent-blue);
+    color: var(--accent-blue);
+}
+
+.filter-btn.active {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--white);
+}
+
+/* ==========================================================================
+   Extended Properties Grid
+   ========================================================================== */
+.properties-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+@media (max-width: 991px) {
+    .properties-page {
+        padding: 120px 0 80px;
+    }
+
+    .properties-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 576px) {
+    .properties-page {
+        padding: 100px 0 60px;
+    }
+
+    .properties-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .filter-bar {
+        gap: 8px;
+    }
+
+    .filter-btn {
+        padding: 8px 16px;
+        font-size: 11px;
+    }
+}

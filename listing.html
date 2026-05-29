@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Forest Villa | VANOLIVE Premium Listings</title>
+    
+    <!-- Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .version-dropdown.show { display: block !important; }
+        .version-dropdown a:hover { background: rgba(255,255,255,0.1); }
+    </style>
+</head>
+<body>
+
+    <!-- ==========================================================================
+         TOP UTILITY HEADER
+         ========================================================================== -->
+    <div class="top-header">
+        <div class="container top-header-content">
+            <div class="top-header-info">
+                <span><i class="fa-solid fa-location-dot"></i> Ikota first gate, Lekki-Epe expressway, Lagos State</span>
+                <span><i class="fa-solid fa-phone"></i> 07078672120, 08057983846</span>
+                <span><i class="fa-solid fa-envelope"></i> info@vanolive.com</span>
+            </div>
+            <div>
+                <span><i class="fa-solid fa-scale-balanced text-gold"></i> 100% Legal Transparency</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         FLOATING GLASSMORPHIC NAVIGATION BAR
+         ========================================================================== -->
+    <header class="header-container">
+        <div class="container">
+            <nav class="navbar" id="main-navbar">
+                <a href="index.html" class="navbar-brand">
+                    <img src="logo.png" alt="VANOLIVE Logo">
+                </a>
+                
+                <ul class="nav-menu" id="nav-menu">
+                    <li><a href="index.html" class="nav-link">Home</a></li>
+                    <li><a href="about.html" class="nav-link">About Us</a></li>
+                    <li><a href="services.html" class="nav-link">Services</a></li>
+                    <li><a href="properties.html" class="nav-link active">Properties</a></li>
+                    <li><a href="projects.html" class="nav-link">Projects</a></li>
+                    <li><a href="index.html#media" class="nav-link">Media</a></li>
+                    <li><a href="contact.html" class="nav-link">Contact</a></li>
+                    <li style="position: relative; margin-left: 8px;" class="nav-version-item">
+                        <a href="#" class="nav-link version-trigger" onclick="event.preventDefault(); this.nextElementSibling.classList.toggle('show');" style="font-size: 12px; font-weight: 700; letter-spacing: 0.5px;">v.1 <i class="fa-solid fa-chevron-down" style="font-size: 9px; margin-left: 4px;"></i></a>
+                        <div class="version-dropdown" style="display: none; position: absolute; top: 100%; left: 0; background: var(--primary); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; min-width: 160px; padding: 8px 0; z-index: 1000; box-shadow: 0 10px 30px rgba(0,0,0,0.2);">
+                            <a href="listing2.html" style="display: block; padding: 10px 20px; color: rgba(255,255,255,0.85); font-size: 13px; font-weight: 600; transition: 0.2s; white-space: nowrap;">Modern v.2</a>
+                        </div>
+                    </li>
+                    <li class="nav-cta">
+                        <div class="button-borders">
+                            <a href="contact.html" class="primary-button">Get in Touch</a>
+                        </div>
+                    </li>
+                </ul>
+                
+                <button class="mobile-toggle" id="mobile-toggle" aria-label="Toggle navigation menu">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ==========================================================================
+         SUBPAGE HERO BANNER
+         ========================================================================== -->
+    <section class="subpage-hero">
+        <div class="container">
+            <div class="subpage-hero-content">
+                <h1 class="subpage-title">The Forest Villa</h1>
+                <p class="subpage-subtitle">An exquisite four-bedroom architectural masterpiece located in the premium gate corridors of Ikota, Lekki.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================================================
+         LISTING LAYOUT (Gallery, Specifications, Details & Sticky Sidebar Form)
+         ========================================================================== -->
+    <div class="container">
+        <div class="listing-layout">
+            
+            <!-- Left Side: Gallery & Content details -->
+            <div class="listing-main-content">
+                
+                <!-- Premium 3-Image Collage Gallery -->
+                <div class="listing-gallery-grid" aria-label="Property Image Gallery">
+                    <div class="gallery-large">
+                        <img src="hero_bg.png" alt="The Forest Villa Sunset Perspective">
+                    </div>
+                    <div class="gallery-stack">
+                        <div class="gallery-stack-img">
+                            <img src="hero_bg_2.png" alt="The Forest Villa Gated Community Lane">
+                        </div>
+                        <div class="gallery-stack-img">
+                            <img src="hero_bg_3.png" alt="The Forest Villa Structural Engineering Profile">
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Title, Price & Location Row -->
+                <div class="listing-meta-row">
+                    <div class="listing-header-info">
+                        <h2>The Forest Villa</h2>
+                        <div class="property-location" style="margin: 0; font-size:15px">
+                            <i class="fa-solid fa-location-dot"></i> Ikota Gate, Lekki-Epe expressway, Lagos
+                        </div>
+                    </div>
+                    <div class="listing-price-tag">
+                        ₦120,000,000
+                    </div>
+                </div>
+                
+                <!-- Specs Row -->
+                <div class="listing-spec-row">
+                    <div class="listing-spec-item">
+                        <i class="fa-solid fa-bed"></i>
+                        <span>Bedrooms</span>
+                        <strong>4 Bedrooms</strong>
+                    </div>
+                    <div class="listing-spec-item">
+                        <i class="fa-solid fa-bath"></i>
+                        <span>Bathrooms</span>
+                        <strong>4 Bathrooms</strong>
+                    </div>
+                    <div class="listing-spec-item">
+                        <i class="fa-solid fa-maximize"></i>
+                        <span>Total Area</span>
+                        <strong>450 m²</strong>
+                    </div>
+                    <div class="listing-spec-item">
+                        <i class="fa-solid fa-file-invoice"></i>
+                        <span>Title Deed</span>
+                        <strong>Gov's Consent / C of O</strong>
+                    </div>
+                </div>
+                
+                <!-- Detailed Description -->
+                <div>
+                    <h3 class="listing-section-title">Property Overview</h3>
+                    <p class="listing-body-text">
+                        Designed for premium modern living, <strong>The Forest Villa</strong> blends luxury architectural aesthetics with high-integrity construction practices. Constructed in Lekki's premier residential corridor, this residential development integrates structural safety, open-space planning, and energy efficiency.
+                    </p>
+                    <p class="listing-body-text">
+                        Every phase of the construction was supervised directly by licensed structural engineers, utilizing premium concrete and steel frames sourced directly from verified manufacturer partners. This guarantees that your structural investment is solid and built to stand the test of time.
+                    </p>
+                </div>
+                
+                <!-- Premium Amenities Grid -->
+                <div style="margin-top: 40px">
+                    <h3 class="listing-section-title">Premium Amenities & Features</h3>
+                    <ul style="display:grid; grid-template-columns:1fr 1fr; gap:15px; margin-bottom:40px; font-weight:600">
+                        <li style="display:flex; align-items:center; gap:10px; font-size:14.5px"><i class="fa-solid fa-square-check text-blue" style="font-size:16px"></i> 4 En-suite Bedrooms with walk-in closets</li>
+                        <li style="display:flex; align-items:center; gap:10px; font-size:14.5px"><i class="fa-solid fa-square-check text-blue" style="font-size:16px"></i> Smart Gated Security & Surveillance</li>
+                        <li style="display:flex; align-items:center; gap:10px; font-size:14.5px"><i class="fa-solid fa-square-check text-blue" style="font-size:16px"></i> Fiber-Optic Broadband Internet cabling</li>
+                        <li style="display:flex; align-items:center; gap:10px; font-size:14.5px"><i class="fa-solid fa-square-check text-blue" style="font-size:16px"></i> Dedicated 3-slot car parking bays</li>
+                        <li style="display:flex; align-items:center; gap:10px; font-size:14.5px"><i class="fa-solid fa-square-check text-blue" style="font-size:16px"></i> Integrated Water Treatment plant</li>
+                        <li style="display:flex; align-items:center; gap:10px; font-size:14.5px"><i class="fa-solid fa-square-check text-blue" style="font-size:16px"></i> Solar-inverter hybrid power infrastructure</li>
+                    </ul>
+                </div>
+                
+                <!-- Floor Plan / Blueprint card mockup -->
+                <div class="blueprint-card">
+                    <i class="fa-solid fa-drafting-compass"></i>
+                    <h3>Floor Plans & Engineering Drawings</h3>
+                    <p style="margin-bottom:20px; font-size:13.5px">Download the certified structural designs, spatial configurations, and MEP plans for this property.</p>
+                    <div class="button-borders">
+                        <a href="#" class="primary-button" onclick="alert('Floor Plan download initiated! (Mockup)'); return false;">
+                            Download Structural Blueprint <i class="fa-solid fa-file-pdf"></i>
+                        </a>
+                    </div>
+                </div>
+                
+            </div>
+            
+            <!-- Right Side: Sticky Inquiry Form Sidebar -->
+            <div class="listing-sidebar-wrapper">
+                <div class="inquiry-sidebar">
+                    <h3>Consult an Expert</h3>
+                    <p>Request documentation, schedule site physical viewings, or consult structural details directly with our board.</p>
+                    
+                    <form action="#" onsubmit="alert('Inquiry submitted! Our real estate advisory board will contact you shortly.'); return false;">
+                        <div class="inquiry-form-group">
+                            <label class="inquiry-label" for="client-name">Full Name</label>
+                            <input type="text" id="client-name" class="inquiry-input" placeholder="Adewale Oni" required>
+                        </div>
+                        
+                        <div class="inquiry-form-group">
+                            <label class="inquiry-label" for="client-email">Email Address</label>
+                            <input type="email" id="client-email" class="inquiry-input" placeholder="architect@domain.com" required>
+                        </div>
+                        
+                        <div class="inquiry-form-group">
+                            <label class="inquiry-label" for="client-phone">Phone Number</label>
+                            <input type="tel" id="client-phone" class="inquiry-input" placeholder="08146701843" required>
+                        </div>
+                        
+                        <div class="inquiry-form-group">
+                            <label class="inquiry-label" for="inquiry-purpose">I want to...</label>
+                            <select id="inquiry-purpose" class="inquiry-select">
+                                <option value="viewing">Schedule Site Physical Viewing</option>
+                                <option value="docs">Request Land Title Documentation</option>
+                                <option value="price">Discuss Custom Building Pricing</option>
+                                <option value="other">Consult Real Estate Board</option>
+                            </select>
+                        </div>
+                        
+                        <div class="inquiry-form-group">
+                            <label class="inquiry-label" for="client-message">Message</label>
+                            <textarea id="client-message" class="inquiry-textarea" placeholder="I am highly interested in the structural specifications of The Forest Villa..." required></textarea>
+                        </div>
+                        
+                        <div class="button-borders">
+                            <button type="submit" class="primary-button">
+                                Submit Property Inquiry <i class="fa-solid fa-paper-plane"></i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+         PROFESSIONAL AGENCY FOOTER
+         ========================================================================== -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                
+                <div class="footer-column">
+                    <img src="logo.png" class="footer-logo" alt="VANOLIVE Logo">
+                    <p>Distilling decades of industry heritage into a modern company dedicated to transforming African property ownership through legal transparency and structural integrity.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Directory</h3>
+                    <ul class="footer-links-list">
+                        <li><a href="index.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Home</a></li>
+                        <li><a href="about.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> About Us</a></li>
+                        <li><a href="services.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Services</a></li>
+                        <li><a href="properties.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Properties</a></li>
+                        <li><a href="projects.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Projects</a></li>
+                        <li><a href="contact.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Core Solutions</h3>
+                    <ul class="footer-links-list">
+                        <li><a href="services.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Land Acquisition</a></li>
+                        <li><a href="services.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Building Construction</a></li>
+                        <li><a href="services.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Property Development</a></li>
+                        <li><a href="services.html" class="footer-link"><i class="fa-solid fa-chevron-right"></i> Facility Management</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Head Office</h3>
+                    <div class="footer-contact-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>Ikota first gate, Lekki-Epe expressway, Lagos State, Nigeria.</span>
+                    </div>
+                    <div class="footer-contact-item">
+                        <i class="fa-solid fa-phone"></i>
+                        <span>07078672120, 08057983846</span>
+                    </div>
+                </div>
+                
+            </div>
+            
+            <div class="footer-bottom">
+                <span>&copy; 2026 VANOLIVE Development. All Rights Reserved.</span>
+                <span>Designed with Structural Integrity & Legal Transparency.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================================================
+         LIGHTWEIGHT INTERACTIVE JAVASCRIPT
+         ========================================================================== -->
+    <script>
+        // Interactive Mobile Toggle Menu handler
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const navMenu = document.getElementById('nav-menu');
+        const toggleIcon = mobileToggle.querySelector('i');
+
+        mobileToggle.addEventListener('click', () => {
+            navMenu.classList.toggle('active');
+            if (navMenu.classList.contains('active')) {
+                toggleIcon.className = 'fa-solid fa-xmark';
+            } else {
+                toggleIcon.className = 'fa-solid fa-bars';
+            }
+        });
+
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.nav-version-item')) {
+                document.querySelectorAll('.version-dropdown').forEach(function(d) { d.classList.remove('show'); });
+            }
+        });
+    </script>
+</body>
+</html>

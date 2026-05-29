@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Forest Villa | VANOLIVE Premium Listings</title>
+
+    <!-- Design System CSS -->
+    <link rel="stylesheet" href="modern-design-system.css">
+
+    <!-- FontAwesome 6.4.0 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ============================================================
+           Listing Page Specific Styles (Design System Compliant)
+           ============================================================ */
+
+        .subpage-hero {
+            background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy-mid) 100%);
+            padding: 140px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .subpage-hero::after {
+            content: '';
+            position: absolute;
+            top: -20%;
+            right: -10%;
+            width: 50%;
+            height: 120%;
+            background: radial-gradient(circle, rgba(197, 168, 128, 0.08) 0%, transparent 60%);
+            pointer-events: none;
+        }
+
+        .subpage-hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .subpage-title {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--white);
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+        }
+
+        .subpage-subtitle {
+            font-size: 17px;
+            color: rgba(255, 255, 255, 0.75);
+            max-width: 640px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .subpage-hero { padding: 120px 0 60px; }
+            .subpage-title { font-size: 34px; }
+            .subpage-subtitle { font-size: 15px; }
+        }
+
+        /* --- Listing Two-Column Layout --- */
+        .listing-layout {
+            display: grid;
+            grid-template-columns: 1fr 380px;
+            gap: 50px;
+            padding: 60px 0 80px;
+            align-items: start;
+        }
+
+        @media (max-width: 1024px) {
+            .listing-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .listing-layout {
+                padding: 40px 0 60px;
+                gap: 40px;
+            }
+        }
+
+        /* --- Gallery Grid --- */
+        .listing-gallery-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 1fr;
+            gap: 16px;
+            margin-bottom: 40px;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        .gallery-large {
+            border-radius: var(--radius-md);
+            overflow: hidden;
+        }
+
+        .gallery-large img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .gallery-large:hover img {
+            transform: scale(1.04);
+        }
+
+        .gallery-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .gallery-stack-img {
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            flex: 1;
+        }
+
+        .gallery-stack-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .gallery-stack-img:hover img {
+            transform: scale(1.04);
+        }
+
+        @media (max-width: 600px) {
+            .listing-gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            .gallery-stack {
+                flex-direction: row;
+            }
+        }
+
+        /* --- Title, Price & Location Row --- */
+        .listing-meta-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .listing-header-info h2 {
+            font-size: 30px;
+            font-weight: 700;
+            color: var(--navy-deep);
+            margin-bottom: 6px;
+        }
+
+        .property-location {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        .property-location i {
+            color: var(--gold);
+        }
+
+        .listing-price-tag {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--crimson);
+            white-space: nowrap;
+        }
+
+        @media (max-width: 600px) {
+            .listing-header-info h2 { font-size: 24px; }
+            .listing-price-tag { font-size: 26px; }
+        }
+
+        /* --- Specs Row --- */
+        .listing-spec-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 40px;
+        }
+
+        .listing-spec-item {
+            background: var(--white);
+            border: var(--border-soft);
+            border-radius: var(--radius-md);
+            padding: 20px 18px;
+            text-align: center;
+            box-shadow: var(--shadow-soft);
+            transition: var(--transition-normal);
+        }
+
+        .listing-spec-item:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-premium);
+        }
+
+        .listing-spec-item i {
+            font-size: 22px;
+            color: var(--gold);
+            margin-bottom: 8px;
+        }
+
+        .listing-spec-item span {
+            display: block;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .listing-spec-item strong {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--navy-deep);
+        }
+
+        @media (max-width: 600px) {
+            .listing-spec-row {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        /* --- Section Title --- */
+        .listing-section-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--navy-deep);
+            margin-bottom: 16px;
+            position: relative;
+            padding-bottom: 12px;
+        }
+
+        .listing-section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--gold);
+            border-radius: 2px;
+        }
+
+        .listing-body-text {
+            font-size: 15px;
+            line-height: 1.75;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        /* --- Amenities Grid --- */
+        .amenities-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin: 24px 0 40px;
+        }
+
+        .amenities-grid li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14.5px;
+            font-weight: 500;
+            color: var(--text-main);
+            padding: 10px 14px;
+            background: var(--white);
+            border: var(--border-soft);
+            border-radius: var(--radius-sm);
+            transition: var(--transition-fast);
+        }
+
+        .amenities-grid li:hover {
+            border-color: rgba(197, 168, 128, 0.3);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .amenities-grid li i {
+            color: var(--crimson);
+            font-size: 15px;
+        }
+
+        @media (max-width: 600px) {
+            .amenities-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* --- Blueprint Card --- */
+        .blueprint-card {
+            background: var(--white);
+            border: var(--border-soft);
+            border-radius: var(--radius-md);
+            padding: 36px;
+            box-shadow: var(--shadow-soft);
+            text-align: center;
+            margin-top: 10px;
+        }
+
+        .blueprint-card i {
+            font-size: 40px;
+            color: var(--gold);
+            margin-bottom: 16px;
+        }
+
+        .blueprint-card h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--navy-deep);
+            margin-bottom: 12px;
+        }
+
+        .blueprint-card p {
+            font-size: 13.5px;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            max-width: 480px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* --- Sidebar Inquiry Form --- */
+        .listing-sidebar-wrapper {
+            position: sticky;
+            top: 100px;
+        }
+
+        .inquiry-sidebar {
+            background: var(--white);
+            border: var(--border-soft);
+            border-radius: var(--radius-md);
+            padding: 36px 30px;
+            box-shadow: var(--shadow-premium);
+        }
+
+        .inquiry-sidebar h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--navy-deep);
+            margin-bottom: 8px;
+        }
+
+        .inquiry-sidebar > p {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .inquiry-form-group {
+            margin-bottom: 18px;
+        }
+
+        .inquiry-label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--navy-deep);
+            margin-bottom: 6px;
+        }
+
+        .inquiry-input,
+        .inquiry-select,
+        .inquiry-textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1.5px solid rgba(0, 0, 0, 0.08);
+            border-radius: var(--radius-sm);
+            font-family: var(--font-sans);
+            font-size: 14px;
+            color: var(--text-main);
+            background: var(--bg-canvas);
+            transition: var(--transition-fast);
+            outline: none;
+        }
+
+        .inquiry-input:focus,
+        .inquiry-select:focus,
+        .inquiry-textarea:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 3px rgba(197, 168, 128, 0.12);
+        }
+
+        .inquiry-textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .inquiry-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='%236B7280'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            cursor: pointer;
+        }
+
+        /* --- Mobile Toggle --- */
+        .mobile-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 22px;
+            cursor: pointer;
+            padding: 6px;
+            transition: var(--transition-fast);
+        }
+
+        .mobile-toggle:hover {
+            color: var(--gold);
+        }
+
+        @media (max-width: 768px) {
+            .mobile-toggle {
+                display: block;
+            }
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(0, 18, 34, 0.96);
+                backdrop-filter: blur(15px);
+                -webkit-backdrop-filter: blur(15px);
+                flex-direction: column;
+                padding: 24px 40px;
+                gap: 16px;
+                border-radius: 0 0 var(--radius-md) var(--radius-md);
+                border: var(--border-light);
+                border-top: none;
+            }
+            .nav-menu.active {
+                display: flex;
+            }
+            .navbar {
+                position: relative;
+            }
+        }
+
+        /* --- Navbar scroll effect --- */
+        .navbar-scrolled {
+            background: rgba(0, 18, 34, 0.95) !important;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35) !important;
+        }
+
+        @media (max-width: 480px) {
+            .listing-price-tag { font-size: 22px; }
+            .blueprint-card { padding: 24px 20px; }
+            .inquiry-sidebar { padding: 28px 20px; }
+        }
+
+        .version-dropdown.show { display: block !important; }
+        .version-dropdown a:hover { background: rgba(255,255,255,0.1); color: var(--gold); }
+    </style>
+</head>
+<body>
+
+    <!-- ===================================================================
+         TOP HEADER
+         =================================================================== -->
+    <div class="top-header">
+        <div class="container top-header-content">
+            <div>
+                <span><i class="fa-solid fa-location-dot"></i> Ikota first gate, Lekki-Epe expressway, Lagos State</span>
+                <span style="margin-left: 20px;"><i class="fa-solid fa-phone"></i> 07078672120, 08057983846</span>
+            </div>
+            <div class="top-header-links">
+                <a href="#"><i class="fa-solid fa-scale-balanced"></i> Legal Transparency</a>
+                <a href="#"><i class="fa-solid fa-shield-halved"></i> Privacy Policy</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================
+         GLASSMORPHIC NAVBAR
+         =================================================================== -->
+    <header class="header-nav" id="headerNav">
+        <div class="container">
+            <nav class="navbar" id="mainNavbar">
+                <a href="index2.html" class="navbar-brand">
+                    <img src="logo.png" alt="VANOLIVE Logo" style="height: 32px; width: auto;">
+                </a>
+                <ul class="nav-menu">
+                    <li><a href="index2.html" class="nav-link">Home</a></li>
+                    <li><a href="about2.html" class="nav-link">About Us</a></li>
+                    <li><a href="services2.html" class="nav-link">Services</a></li>
+                    <li><a href="properties2.html" class="nav-link active">Properties</a></li>
+                    <li><a href="projects2.html" class="nav-link">Projects</a></li>
+                    <li><a href="contact2.html" class="nav-link">Contact</a></li>
+                    <li style="position: relative;" class="nav-version-item">
+                        <a href="#" class="nav-link version-trigger" onclick="event.preventDefault(); this.nextElementSibling.classList.toggle('show');">v.2 <i class="fa-solid fa-chevron-down" style="font-size: 10px; margin-left: 4px;"></i></a>
+                        <div class="version-dropdown" style="display: none; position: absolute; top: 100%; left: 0; background: var(--navy-deep); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; min-width: 160px; padding: 8px 0; z-index: 1000;">
+                            <a href="listing.html" style="display: block; padding: 10px 20px; color: rgba(255,255,255,0.8); font-size: 13px; font-weight: 600; transition: 0.2s;">Original v.1</a>
+                        </div>
+                    </li>
+                </ul>
+                <div style="display: flex; align-items: center; gap: 16px;">
+                    <button class="navbar-search" aria-label="Search"><i class="fa-solid fa-search"></i></button>
+                    <a href="contact2.html" class="btn btn-mini-pill">Get in Touch</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===================================================================
+         SUBPAGE HERO - Gradient Banner
+         =================================================================== -->
+    <section class="subpage-hero">
+        <div class="container">
+            <div class="subpage-hero-content">
+                <h1 class="subpage-title">The Forest Villa</h1>
+                <p class="subpage-subtitle">An exquisite four-bedroom architectural masterpiece in Ikota, Lekki.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================================================================
+         LISTING LAYOUT - Two Columns
+         =================================================================== -->
+    <div class="container">
+        <div class="listing-layout">
+
+            <!-- ===== LEFT: Main Content ===== -->
+            <div class="listing-main-content">
+
+                <!-- Gallery Grid -->
+                <div class="listing-gallery-grid">
+                    <div class="gallery-large">
+                        <img src="https://images.unsplash.com/photo-1592595896616-c37162298647?q=80&w=800&auto=format&fit=crop" alt="The Forest Villa Exterior">
+                    </div>
+                    <div class="gallery-stack">
+                        <div class="gallery-stack-img">
+                            <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=400&auto=format&fit=crop" alt="The Forest Villa Interior">
+                        </div>
+                        <div class="gallery-stack-img">
+                            <img src="https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?q=80&w=400&auto=format&fit=crop" alt="The Forest Villa Living Space">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Title, Price & Location -->
+                <div class="listing-meta-row">
+                    <div class="listing-header-info">
+                        <h2>The Forest Villa</h2>
+                        <div class="property-location">
+                            <i class="fa-solid fa-location-dot"></i>
+                            Ikota Gate, Lekki-Epe expressway, Lagos
+                        </div>
+                    </div>
+                    <div class="listing-price-tag">
+                        ₦120,000,000
+                    </div>
+                </div>
+
+                <!-- Specs Row -->
+                <div class="listing-spec-row">
+                    <div class="listing-spec-item">
+                        <i class="fa-solid fa-bed"></i>
+                        <span>Bedrooms</span>
+                        <strong>4</strong>
+                    </div>
+                    <div class="listing-spec-item">
+                        <i class="fa-solid fa-bath"></i>
+                        <span>Bathrooms</span>
+                        <strong>4</strong>
+                    </div>
+                    <div class="listing-spec-item">
+                        <i class="fa-solid fa-maximize"></i>
+                        <span>Area</span>
+                        <strong>450 m&sup2;</strong>
+                    </div>
+                    <div class="listing-spec-item">
+                        <i class="fa-solid fa-file-invoice"></i>
+                        <span>Title</span>
+                        <strong>C of O</strong>
+                    </div>
+                </div>
+
+                <!-- Property Overview -->
+                <div>
+                    <h3 class="listing-section-title">Property Overview</h3>
+                    <p class="listing-body-text">
+                        Designed for premium modern living, <strong>The Forest Villa</strong> blends luxury architectural aesthetics with high-integrity construction practices. Situated in Lekki&rsquo;s premier residential corridor, this four-bedroom development integrates structural safety, open-space planning, and energy efficiency throughout.
+                    </p>
+                    <p class="listing-body-text">
+                        Every phase of the construction was supervised directly by licensed structural engineers, utilizing premium concrete and steel frames sourced from verified manufacturer partners. This guarantees that your investment is solid and built to stand the test of time.
+                    </p>
+                </div>
+
+                <!-- Premium Amenities -->
+                <div>
+                    <h3 class="listing-section-title">Premium Amenities &amp; Features</h3>
+                    <ul class="amenities-grid">
+                        <li><i class="fa-solid fa-square-check"></i> 4 En-suite Bedrooms with walk-in closets</li>
+                        <li><i class="fa-solid fa-square-check"></i> Smart Gated Security &amp; Surveillance</li>
+                        <li><i class="fa-solid fa-square-check"></i> Fiber-Optic Broadband Internet cabling</li>
+                        <li><i class="fa-solid fa-square-check"></i> Dedicated 3-slot car parking bays</li>
+                        <li><i class="fa-solid fa-square-check"></i> Integrated Water Treatment plant</li>
+                        <li><i class="fa-solid fa-square-check"></i> Solar-inverter hybrid power infrastructure</li>
+                    </ul>
+                </div>
+
+                <!-- Floor Plan / Blueprint Card -->
+                <div class="blueprint-card">
+                    <i class="fa-solid fa-drafting-compass"></i>
+                    <h3>Floor Plans &amp; Engineering Drawings</h3>
+                    <p>Download the certified structural designs, spatial configurations, and MEP plans for this property.</p>
+                    <button class="btn btn-dutum" onclick="alert('Floor Plan download initiated! (Mockup)'); return false;">
+                        <i class="fa-solid fa-file-pdf"></i> Download Structural Blueprint
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- ===== RIGHT: Sticky Inquiry Sidebar ===== -->
+            <div class="listing-sidebar-wrapper">
+                <div class="inquiry-sidebar">
+                    <h3>Consult an Expert</h3>
+                    <p>Request documentation, schedule site physical viewings, or consult structural details directly with our board.</p>
+
+                    <form action="#" onsubmit="alert('Inquiry submitted! Our real estate advisory board will contact you shortly.'); return false;">
+                        <div class="inquiry-form-group">
+                            <label class="inquiry-label" for="client-name">Full Name</label>
+                            <input type="text" id="client-name" class="inquiry-input" placeholder="Adewale Oni" required>
+                        </div>
+
+                        <div class="inquiry-form-group">
+                            <label class="inquiry-label" for="client-email">Email Address</label>
+                            <input type="email" id="client-email" class="inquiry-input" placeholder="architect@domain.com" required>
+                        </div>
+
+                        <div class="inquiry-form-group">
+                            <label class="inquiry-label" for="client-phone">Phone Number</label>
+                            <input type="tel" id="client-phone" class="inquiry-input" placeholder="08146701843" required>
+                        </div>
+
+                        <div class="inquiry-form-group">
+                            <label class="inquiry-label" for="inquiry-purpose">I want to&hellip;</label>
+                            <select id="inquiry-purpose" class="inquiry-select">
+                                <option value="viewing">Schedule Site Physical Viewing</option>
+                                <option value="docs">Request Land Title Documentation</option>
+                                <option value="price">Discuss Custom Building Pricing</option>
+                                <option value="other">Consult Real Estate Board</option>
+                            </select>
+                        </div>
+
+                        <div class="inquiry-form-group">
+                            <label class="inquiry-label" for="client-message">Message</label>
+                            <textarea id="client-message" class="inquiry-textarea" placeholder="I am highly interested in the structural specifications of The Forest Villa&hellip;" required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-dutum" style="width:100%;">
+                            Submit Property Inquiry <i class="fa-solid fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ===================================================================
+         FOOTER
+         =================================================================== -->
+    <footer class="footer-sec">
+        <div class="container">
+            <div class="footer-grid">
+
+                <div class="footer-col">
+                    <div class="footer-logo">VANO<span>LIVE</span></div>
+                    <p class="footer-desc">Distilling decades of industry heritage into a modern company dedicated to transforming African property ownership through legal transparency and structural integrity.</p>
+                    <div class="footer-socials">
+                        <a href="#" class="footer-social-icon" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="footer-social-icon" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" class="footer-social-icon" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#" class="footer-social-icon" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h3 class="footer-heading-col">Directory</h3>
+                    <ul class="footer-menu-links">
+                        <li><a href="index2.html"><i class="fa-solid fa-chevron-right"></i> Home</a></li>
+                        <li><a href="about2.html"><i class="fa-solid fa-chevron-right"></i> About Us</a></li>
+                        <li><a href="services2.html"><i class="fa-solid fa-chevron-right"></i> Services</a></li>
+                        <li><a href="properties2.html"><i class="fa-solid fa-chevron-right"></i> Properties</a></li>
+                        <li><a href="projects2.html"><i class="fa-solid fa-chevron-right"></i> Projects</a></li>
+                        <li><a href="contact2.html"><i class="fa-solid fa-chevron-right"></i> Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3 class="footer-heading-col">Core Solutions</h3>
+                    <ul class="footer-menu-links">
+                        <li><a href="services2.html"><i class="fa-solid fa-chevron-right"></i> Land Acquisition</a></li>
+                        <li><a href="services2.html"><i class="fa-solid fa-chevron-right"></i> Building Construction</a></li>
+                        <li><a href="services2.html"><i class="fa-solid fa-chevron-right"></i> Property Development</a></li>
+                        <li><a href="services2.html"><i class="fa-solid fa-chevron-right"></i> Facility Management</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h3 class="footer-heading-col">Head Office</h3>
+                    <div class="footer-contact-info">
+                        <span><i class="fa-solid fa-location-dot"></i> Ikota first gate, Lekki-Epe expressway, Lagos State, Nigeria.</span>
+                        <span><i class="fa-solid fa-phone"></i> 07078672120, 08057983846</span>
+                        <span><i class="fa-solid fa-envelope"></i> info@vanolive.com</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom-sec">
+                <span>&copy; 2026 VANOLIVE Development. All Rights Reserved.</span>
+                <span>Designed with Structural Integrity &amp; Legal Transparency.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================
+         WHATSAPP FLOAT
+         =================================================================== -->
+    <a href="https://wa.me/2347078672120" target="_blank" rel="noopener noreferrer" class="whatsapp-float" aria-label="Chat on WhatsApp">
+        <i class="fa-brands fa-whatsapp"></i>
+    </a>
+
+    <!-- ===================================================================
+         JAVASCRIPT: Mobile Toggle & Scroll Navbar Effect
+         =================================================================== -->
+    <script>
+        // Mobile Toggle
+        const mobileToggle = document.getElementById('mobile-toggle');
+        const navMenu = document.getElementById('nav-menu');
+        const toggleIcon = mobileToggle.querySelector('i');
+
+        mobileToggle.addEventListener('click', function () {
+            navMenu.classList.toggle('active');
+            if (navMenu.classList.contains('active')) {
+                toggleIcon.className = 'fa-solid fa-xmark';
+            } else {
+                toggleIcon.className = 'fa-solid fa-bars';
+            }
+        });
+
+        // Navbar scroll effect
+        const mainNavbar = document.getElementById('mainNavbar');
+        const headerNav = document.getElementById('headerNav');
+        window.addEventListener('scroll', function () {
+            if (window.scrollY > 80) {
+                headerNav.style.background = 'rgba(0, 18, 34, 0.95)';
+                headerNav.style.backdropFilter = 'blur(15px)';
+                mainNavbar.style.borderColor = 'rgba(255, 255, 255, 0.08)';
+            } else {
+                headerNav.style.background = 'transparent';
+                headerNav.style.backdropFilter = 'none';
+                mainNavbar.style.borderColor = 'rgba(255, 255, 255, 0.15)';
+            }
+        });
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.nav-version-item')) {
+                document.querySelectorAll('.version-dropdown').forEach(function(d) { d.classList.remove('show'); });
+            }
+        });
+    </script>
+
+</body>
+</html>
